@@ -1,8 +1,10 @@
-![Mod Bridge: take anything from one game to the other. Extract, resize, recolour, customize and install between Tiberian Sun, Red Alert 2 and Yuri's Revenge](ModBridge_banner.png)
+![Mod Bridge: take anything from a zip or folder or a an entire mod to another mod or game to the other game. or Extract, resize, recolour, customize and install between Tiberian Sun mods, RA2/YR games & mods](ModBridge_banner.png)
 
 # Mod Bridge
 
-Moves units, buildings, sounds and everything else between Tiberian Sun, Red Alert 2 and Yuri's Revenge games and mods. Extract, change, resize, recolour, and install into a game or save as a folder or zip.
+Moves units, buildings, sounds and everything else between Tiberian Sun mods, Red Alert 2 and Yuri's Revenge mods, or even between TS and RA2 themselves! Extract, change, resize, recolour, and install into a game or save as a folder or zip.
+Use simply to install mods downloaded on the internet, or to extract units from a mod, or to bridge anything between mods, and even games, including all custom voice lines, anims, vxl's, anything (ship anything else related to a custom unit).
+Will install everything properly in your ini and mix files.
 
 How to use it: [README_ModBridge.txt](README_ModBridge.txt)
 
