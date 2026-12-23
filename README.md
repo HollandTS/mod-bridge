@@ -1,3 +1,5 @@
+![Mod Bridge: take anything from one game to the other. Extract, resize, recolour, customize and install between Tiberian Sun, Red Alert 2 and Yuri's Revenge](ModBridge_banner.png)
+
 # Mod Bridge
 
 Moves units, buildings, sounds and everything else between Tiberian Sun, Red Alert 2 and Yuri's Revenge games and mods. Extract, change, resize, recolour, and install into a game or save as a folder or zip.

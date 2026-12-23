@@ -76,6 +76,21 @@ namespace ModBridge.Tests
             }
             if (a[0] == "findoriginal") { foreach (GameKind k in Enum.GetValues(typeof(GameKind))) Console.WriteLine(k + ": " + Original.FindFolder(k, a.Skip(1)) + "  complete: " + string.Join(", ", a.Skip(1).Where(f => Original.IsIn(f, k)).Select(f => System.IO.Path.GetFileName(f) + "=" + Original.IsComplete(f, k)))); return 0; }
             if (a[0] == "new") return New(a[1], a[2], a[3], a[4]);
+            if (a[0] == "sprites")
+            {
+                // sprites <folder> <kind of game> <out folder> <player colour rrggbb> Kind:Id:frame or degrees ...   pictures for a banner
+                var c = new Catalog(Original.Open(a[1], (GameKind)Enum.Parse(typeof(GameKind), a[2]))); int rgb = Convert.ToInt32(a[4], 16); System.IO.Directory.CreateDirectory(a[3]);
+                foreach (var w in a.Skip(5))
+                {
+                    var q = w.Split(':'); var i = c.Find((Kind)Enum.Parse(typeof(Kind), q[0]), q[1]); if (i == null) { Console.WriteLine("no " + w); continue; }
+                    var pv = Previews.Main(c, i.Kind, i.Id, c.Section(i), c.ArtOf(i), null); if (pv == null) { Console.WriteLine("no picture " + w); continue; }
+                    var pal = new Palette(); for (int k = 0; k < 256; k++) pal.Colors[k] = pv.Palette.Colors[k];
+                    for (int k = 0; k < 16; k++) { double f = 1.15 - k * .062; Func<int, int> ch = sh => Math.Min(255, (int)((rgb >> sh & 255) * f)); pal.Colors[16 + k] = unchecked((int)0xFF000000) | ch(16) << 16 | ch(8) << 8 | ch(0); }
+                    foreach (var at in q[2].Split(',')) { int v = int.Parse(at); var p = pv.Shp != null ? pv.Shp.Render(v, pal) : VoxelRenderer.Render(pv.Voxel, pal, 240, 240, v); p = p.Crop(p.Content()); System.IO.File.WriteAllBytes(System.IO.Path.Combine(a[3], q[1] + "_" + v + ".png"), Png.Write(p)); }
+                    Console.WriteLine(w + " " + (pv.Shp != null ? pv.Shp.Frames.Count + " frames" : "model"));
+                }
+                return 0;
+            }
             if (a[0] == "olduo") return OldUndo(a[1]);
             if (a[0] == "unit") return Unit();
             if (a[0] == "where")
