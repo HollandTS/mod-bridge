@@ -1,0 +1,12 @@
+bin/
+obj/
+*.user
+.vs/
+
+# built program
+/*.exe
+/*.exe.config
+
+# the tool before Mod Bridge
+/README.txt
+/TSModInstaller_v2.1_source/
