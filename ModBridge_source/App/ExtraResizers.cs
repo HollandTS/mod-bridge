@@ -11,7 +11,8 @@ namespace ModBridge.App
     /// <summary>A resizer the user can download. They run on the graphics card and are made for enlarging.</summary>
     class ExtraResizer
     {
-        public string Id, Name, Hint, Licence, Home, Url, Sha256, Exe;
+        public string Id, Name, Hint, Licence, Home, Url, Exe;
+        public string Sha256; // waifu2x: published by its maker; the other two: of the files on their GitHub on 22 December 2026
         public long Size;
         public string[][] Modes; // id, name, arguments, factor
 
@@ -21,10 +22,10 @@ namespace ModBridge.App
                 Url = "https://github.com/nihui/waifu2x-ncnn-vulkan/releases/download/20250915/waifu2x-ncnn-vulkan-20250915-windows.zip", Sha256 = "7425be94b94e4c8f37a1e433ac0e0100c43790e2c37418f4b65d8235adfbdc87",
                 Modes = new[] { new[] { "waifu2x", "waifu2x", "-i {in} -o {out} -n 0 -s 2 -m models-cunet -f png", "2" } } },
             new ExtraResizer { Id = "realesrgan", Name = "Real-ESRGAN", Hint = "Makes up new sharp detail. Strong, so look at the result first.", Licence = "BSD 3-Clause", Home = "github.com/xinntao/Real-ESRGAN", Exe = "realesrgan-ncnn-vulkan.exe", Size = 45474481,
-                Url = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-windows.zip",
+                Url = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-windows.zip", Sha256 = "abc02804e17982a3be33675e4d471e91ea374e65b70167abc09e31acb412802d",
                 Modes = new[] { new[] { "realesrgan-video", "Real-ESRGAN, light", "-i {in} -o {out} -n realesr-animevideov3 -s 2 -f png", "2" }, new[] { "realesrgan-anime", "Real-ESRGAN, strong", "-i {in} -o {out} -n realesrgan-x4plus-anime -s 4 -f png", "4" } } },
             new ExtraResizer { Id = "realcugan", Name = "Real-CUGAN", Hint = "Between the two: sharper than waifu2x, calmer than Real-ESRGAN.", Licence = "MIT", Home = "github.com/nihui/realcugan-ncnn-vulkan", Exe = "realcugan-ncnn-vulkan.exe", Size = 45977449,
-                Url = "https://github.com/nihui/realcugan-ncnn-vulkan/releases/download/20220728/realcugan-ncnn-vulkan-20220728-windows.zip",
+                Url = "https://github.com/nihui/realcugan-ncnn-vulkan/releases/download/20220728/realcugan-ncnn-vulkan-20220728-windows.zip", Sha256 = "c6e08d46c11704b1e3a1ada9ddd591cb5005f52f132136c8633ba25def400e01",
                 Modes = new[] { new[] { "realcugan", "Real-CUGAN", "-i {in} -o {out} -n 0 -s 2 -m models-se -f png", "2" } } },
         };
 
@@ -67,7 +68,7 @@ namespace ModBridge.App
                 }
                 if (Sha256 != null)
                     using (var h = SHA256.Create()) using (var f = File.OpenRead(zip))
-                        if (!Text.Same(string.Concat(h.ComputeHash(f).Select(x => x.ToString("x2"))), Sha256)) throw new InvalidDataException("The download is not the file its maker published, so I did not use it.");
+                        if (!Text.Same(string.Concat(h.ComputeHash(f).Select(x => x.ToString("x2"))), Sha256)) throw new InvalidDataException("The download is not the file I know, so I did not use it.");
                 tell?.Invoke("Unpacking " + Name + "…");
                 Directory.CreateDirectory(tmp); string root = Path.GetFullPath(tmp) + "\\";
                 using (var z = ZipFile.OpenRead(zip))

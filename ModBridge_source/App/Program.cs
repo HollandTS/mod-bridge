@@ -66,7 +66,7 @@ namespace ModBridge.App
                         case "compare": Dialog("compare", w.Browse.Detail.TestCompare(), null); continue;
                         case "palettes": Dialog("palettes", new PaletteWindow(w.S), null); continue;
                         case "convert": { var x = v.Split(':'); w.Go(3); w.Tools.ForShot(x[0]); Dialog("convert", new ConvertWindow(w.S, w.S.Source, new List<GameFile> { w.Tools.Picked }), q => ((ConvertWindow)q).ForShot(double.Parse(x[1], System.Globalization.CultureInfo.InvariantCulture), x.Length > 2 ? x[2] : null)); continue; }
-                        case "download": { var t = ExtraResizer.All.First(q => q.Id == v.Split('|')[0]); var x = v.Split('|'); t.Url = x[1]; t.Size = long.Parse(x[2]); t.Sha256 = x[3]; try { t.Download(m => { }); Console.WriteLine("   downloaded, installed=" + t.Installed); } catch (Exception e) { Console.WriteLine("   refused: " + e.Message + " installed=" + t.Installed); } w.Go(4); break; }
+                        case "download": { var t = ExtraResizer.All.First(q => q.Id == v.Split('|')[0]); var x = v.Split('|'); if (x.Length > 3) { t.Url = x[1]; t.Size = long.Parse(x[2]); t.Sha256 = x[3]; } try { t.Download(m => { }); Console.WriteLine("   downloaded, installed=" + t.Installed); } catch (Exception e) { Console.WriteLine("   refused: " + e.Message + " installed=" + t.Installed); } w.Go(4); break; }
                         case "page": w.Go(int.Parse(v)); break;
                         case "files": w.Tools.ForShot(v); break;
                         case "undo": { var ins = new Installer(w.S.Target.Game); foreach (var m in ins.List().Where(m => m.FromOldTool)) foreach (var l in ins.Uninstall(m)) Console.WriteLine("   " + l); w.Go(2); break; }

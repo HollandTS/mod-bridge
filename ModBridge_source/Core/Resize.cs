@@ -334,11 +334,40 @@ namespace ModBridge
                     string f = Path.Combine(b, n.ToString("000") + ".png");
                     var big = File.Exists(f) ? Png.Read(File.ReadAllBytes(f)) : null;
                     if (big == null || big.W != size[n][0] * Factor || big.H != size[n][1] * Factor) throw new InvalidOperationException("The extra resizer gave no usable picture. Pick another one in Settings.");
-                    foreach (int i in sheets[n]) res[i] = big.Crop(new Box((place[i, 1] + gap) * Factor, (place[i, 2] + gap) * Factor, pics[i].W * Factor, pics[i].H * Factor));
+                    foreach (int i in sheets[n]) res[i] = KeepColours(pics[i], big.Crop(new Box((place[i, 1] + gap) * Factor, (place[i, 2] + gap) * Factor, pics[i].W * Factor, pics[i].H * Factor)), Factor);
                 }
             }
             finally { try { Directory.Delete(dir, true); } catch { } }
             return res;
+        }
+
+        /// <summary>
+        /// These programs shift colours, mostly of small pictures (grey becomes yellow). Every block of pixels in the big picture gets
+        /// the average of the pixel it was made from again; the new detail inside stays.
+        /// </summary>
+        static Pic KeepColours(Pic was, Pic big, int n)
+        {
+            var off = new float[was.W * was.H * 3];
+            for (int pass = 0; pass < 2; pass++)
+            {
+                for (int y = 0; y < was.H; y++) for (int x = 0; x < was.W; x++) for (int c = 0; c < 3; c++)
+                {
+                    int sum = 0; for (int v = 0; v < n; v++) for (int u = 0; u < n; u++) sum += big.Px[(y * n + v) * big.W + x * n + u] >> c * 8 & 255;
+                    off[(y * was.W + x) * 3 + c] = (was.Px[y * was.W + x] >> c * 8 & 255) - sum / (float)(n * n);
+                }
+                for (int y = 0; y < big.H; y++) for (int x = 0; x < big.W; x++)
+                {
+                    float sx = (x + .5f) / n - .5f, sy = (y + .5f) / n - .5f; int x0 = (int)Math.Floor(sx), y0 = (int)Math.Floor(sy); float fx = sx - x0, fy = sy - y0;
+                    int xa = Math.Max(0, x0), xb = Math.Min(was.W - 1, x0 + 1), ya = Math.Max(0, y0), yb = Math.Min(was.H - 1, y0 + 1), p = big.Px[y * big.W + x], r = unchecked((int)0xFF000000);
+                    for (int c = 0; c < 3; c++)
+                    {
+                        float d = (off[(ya * was.W + xa) * 3 + c] * (1 - fx) + off[(ya * was.W + xb) * 3 + c] * fx) * (1 - fy) + (off[(yb * was.W + xa) * 3 + c] * (1 - fx) + off[(yb * was.W + xb) * 3 + c] * fx) * fy;
+                        r |= Math.Max(0, Math.Min(255, (int)Math.Round((p >> c * 8 & 255) + d))) << c * 8;
+                    }
+                    big.Px[y * big.W + x] = r;
+                }
+            }
+            return big;
         }
 
         void Start(string a, string b)

@@ -341,7 +341,9 @@ namespace ModBridge.Tests
         /// <summary>Shrinks to 80% and enlarges back with every method; how close does it get? And a picture to look at.</summary>
         static int Resizers(string game, string png, string[] files)
         {
-            var g = Game.Open(game); var ups = Resizer.All.ToList(); var sum = new double[ups.Count]; var shape = new double[ups.Count]; int n = 0; var rows = new List<List<Pic>>();
+            var g = Game.Open(game); var tools = Environment.GetEnvironmentVariable("TOOLS"); // a file with lines: name|exe|arguments|factor
+            if (tools != null) Resizer.Extra = () => System.IO.File.ReadAllLines(tools).Select(l => l.Split('|')).Select(l => new ResizeMethod { Id = l[0], Name = l[0], Support = 4.5, Filter = Resizer.BuiltIn[0].Filter, Tool = new Enlarger { Exe = l[1], Arguments = l[2], Factor = int.Parse(l[3]), TimeoutSeconds = 80 } });
+            var ups = Resizer.All.Where(m => tools == null || m.Tool != null || m.Id == "mks2021").ToList(); var sum = new double[ups.Count]; var shape = new double[ups.Count]; int n = 0; var rows = new List<List<Pic>>();
             foreach (var fn in files)
             {
                 var s = Shp.Load(g.Read(fn)); if (s == null) { Console.WriteLine("no " + fn); continue; }
@@ -349,6 +351,7 @@ namespace ModBridge.Tests
                 var row = new List<Pic> { o, small.Render(fr, pal) };
                 for (int m = 0; m < ups.Count; m++)
                 {
+                    var clock = System.Diagnostics.Stopwatch.StartNew(); if (tools != null) { Resizer.Shp(s, pal, pal, true, 1.25, ups[m]).ToBytes(); Console.WriteLine(fn + " " + s.Frames.Count + " frames, " + ups[m].Name + ": " + clock.ElapsedMilliseconds + " ms"); }
                     var b = Resizer.Shp(small, pal, pal, true, 1.25, ups[m]).Render(fr, pal); double e = 0, sh = 0; int c = 0;
                     for (int y = 0; y < o.H; y++) for (int x = 0; x < o.W; x++)
                     {

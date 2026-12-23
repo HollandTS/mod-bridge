@@ -12,7 +12,7 @@
 
 ## Still to check
 - [ ] Look at resized units and models in the running games
-- [ ] Try the three extra resizers for real on a graphics card
+- [x] Try the three extra resizers for real on a graphics card
 
 ## More ideas
 - [ ] ...
