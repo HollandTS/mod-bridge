@@ -8,6 +8,8 @@ Will install everything properly in your ini and mix files.
 
 How to use it: [README_ModBridge.txt](README_ModBridge.txt)
 
+<img width="1394" height="882" alt="2026-12-22 20_47_34-Mod Bridge" src="https://github.com/user-attachments/assets/9871b335-247f-46cf-961c-c8ddbbcb8778" />
+
 ## Download
 
 Get `ModBridge_3.1.zip` from the [releases](https://github.com/HollandTS/mod-bridge/releases), unpack it and start `ModBridge.exe`. It needs .NET Framework 4.8, which Windows 10 and 11 normally have. Windows may warn that the program is not signed: click "More info", then "Run anyway".
