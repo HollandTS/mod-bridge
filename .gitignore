@@ -3,10 +3,6 @@ obj/
 *.user
 .vs/
 
-# built program
+# built programs: see the releases
 /*.exe
 /*.exe.config
-
-# the tool before Mod Bridge
-/README.txt
-/TSModInstaller_v2.1_source/

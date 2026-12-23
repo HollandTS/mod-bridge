@@ -3,6 +3,7 @@ Move anything between Tiberian Sun, Red Alert 2 and Yuri's Revenge games and mod
 
 START
   Open ModBridge.exe. Keep ModBridge.exe.config next to it.
+  Windows may warn that it is not signed: click "More info", then "Run anyway".
   From (left)  = the game, mod folder, zip or file you take things out of.
   To (right)   = your own game or mod. Leave it empty if you only want to extract.
 
